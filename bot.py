@@ -65,7 +65,12 @@ async def main() -> None:
     await bot.set_chat_menu_button(
         menu_button=MenuButtonWebApp(text="🎲 KURO DATE", web_app=WebAppInfo(url=MINIAPP_URL))
     )
-    await bot.set_my_commands([BotCommand(command="start", description="Открыть KURO DATE")])
+    await bot.set_my_commands(
+        [
+            BotCommand(command="start", description="Открыть KURO DATE"),
+            BotCommand(command="help", description="Что умеет бот"),
+        ]
+    )
     me = await bot.get_me()
     logging.info("Бот запущен: @%s", me.username)
     await dp.start_polling(bot)
